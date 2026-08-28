@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "random-name-type"
+version = "2.0.0"
+description = "支持多语言昵称、中文姓名和固定姓氏家族姓名的随机生成器"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "ISC"
+authors = [{ name = "wginit", email = "wginit@yeah.net" }]
+keywords = ["random", "name", "nickname", "chinese", "family"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["build>=1", "pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/wginit/wg-random-name"
+Repository = "https://github.com/wginit/wg-random-name.git"
+Issues = "https://github.com/wginit/wg-random-name/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+random_name_type = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
