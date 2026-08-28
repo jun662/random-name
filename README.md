@@ -1,10 +1,11 @@
 # random-name-type
 
-一个零运行时依赖的 Python 随机姓名生成库，支持中文姓名、中英日韩昵称、姓名风格、自定义词库，以及固定姓氏且实例内不重名的家族姓名生成。
+一个零运行时依赖的 Python 随机姓名生成库，支持中文姓名、六类国外姓名中文译名、中英日韩昵称、自定义词库，以及固定姓氏且实例内不重名的家族姓名生成。
 
 ## 功能
 
 - 中文男性、女性和混合姓名
+- 英、法、德、西、意、俄六类国外姓名中文译名
 - 传统、现代、文艺、古风四种姓名风格
 - 中文、英文、日文、韩文昵称
 - 可爱、搞笑、网络、霸气、清新、二次元六种昵称风格
@@ -105,6 +106,78 @@ family.reset_history()
 
 该操作不会重置随机序列或生成器配置。
 
+## 国外姓名中文译名
+
+`ForeignNameGenerator` 直接输出中文译名，不会返回英文原名。支持英语、法语、德语、西班牙语/拉美、意大利语和俄语六类姓名：
+
+```python
+from random_name_type import ForeignNameGenerator, ForeignRegion
+
+generator = ForeignNameGenerator(ForeignRegion.ENGLISH, seed=42)
+
+print(generator.get_name(gender="male"))
+# 例如：加布里埃尔·安德森
+
+print(generator.get_female_name())
+print(generator.generate_names(3, gender="mixed"))
+```
+
+`ForeignRegion.MIXED` 会在每次生成姓名时随机选择一个具体地区，并确保名字和姓氏来自同一地区：
+
+```python
+generator = ForeignNameGenerator(ForeignRegion.MIXED)
+print(generator.get_name())
+```
+
+国外译名统一使用 `名字·姓氏` 两段式格式。当前版本不生成俄语父称或西班牙语双姓。
+
+### 国外家族译名
+
+未传入姓氏时，`ForeignFamilyNameGenerator` 会从指定地区随机选择并固定一个中文译姓：
+
+```python
+from random_name_type import ForeignFamilyNameGenerator, ForeignRegion
+
+family = ForeignFamilyNameGenerator(ForeignRegion.ENGLISH, seed=42)
+
+grandfather = family.generate_name(gender="male")
+father = family.generate_name(gender="male")
+son = family.generate_name(gender="male")
+
+print(grandfather, father, son)
+print(family.family_name)
+print(family.generated_names)
+```
+
+也可以指定中文译姓：
+
+```python
+family = ForeignFamilyNameGenerator(
+    ForeignRegion.RUSSIAN,
+    family_name="罗曼诺夫",
+)
+print(family.generate_name(gender="female"))
+```
+
+## 祖孙三代 Demo
+
+仓库内提供了一个可直接运行的示例，同时生成：
+
+- 内置中文古风词库生成的玄幻风格祖孙三代
+- 内置国外姓名中文译名库生成的祖孙三代
+
+同组祖孙三代共用一个姓氏，三个人的名字不会重复：
+
+```bash
+python examples/family_demo.py
+```
+
+指定随机种子可以复现相同结果：
+
+```bash
+python examples/family_demo.py --seed 42
+```
+
 ## 批量生成
 
 ```python
@@ -191,6 +264,9 @@ assert first.generate_names(10) == second.generate_names(10)
 from random_name_type import (
     CustomConfig,
     FamilyNameGenerator,
+    ForeignFamilyNameGenerator,
+    ForeignNameGenerator,
+    ForeignRegion,
     GenerateOptions,
     Language,
     NamePoolExhaustedError,
@@ -223,9 +299,26 @@ from random_name_type import (
 - `generated_names`
 - `reset_history()`
 
+### ForeignNameGenerator
+
+- `get_name(gender="mixed", region=None)`
+- `get_male_name(region=None)`
+- `get_female_name(region=None)`
+- `get_family_name(region=None)`
+- `generate_names(count, gender="mixed", region=None)`
+- `get_available_regions()`
+
+### ForeignFamilyNameGenerator
+
+- `generate_name(gender="mixed")`
+- `family_name`
+- `region`
+- `generated_names`
+- `reset_history()`
+
 ### 兼容方法
 
-提供 `getName`、`getNickName`、`generateNames`、`generateNickNames`、`addCustomData`、`resetToDefault`、`generateName`、`resetHistory` 等 camelCase 别名，不会发出弃用警告。
+提供 `getName`、`getNickName`、`generateNames`、`generateNickNames`、`addCustomData`、`resetToDefault`、`generateName`、`resetHistory` 等 camelCase 别名，不会发出弃用警告。国外译名生成器也提供对应别名。
 
 ## 开发与测试
 

@@ -28,6 +28,16 @@ class Language(str, Enum):
     KOREAN = "ko"
 
 
+class ForeignRegion(str, Enum):
+    ENGLISH = "english"
+    FRENCH = "french"
+    GERMAN = "german"
+    SPANISH = "spanish"
+    ITALIAN = "italian"
+    RUSSIAN = "russian"
+    MIXED = "mixed"
+
+
 @dataclass(frozen=True)
 class CustomConfig:
     custom_family_names: Optional[Sequence[str]] = None
@@ -145,4 +155,3 @@ def parse_options(options: OptionsInput = None) -> GenerateOptions:
         include_compound_surname=bool(result.include_compound_surname),
         style=None if result.style is None else coerce_enum(result.style, NameStyle, "style"),
     )
-

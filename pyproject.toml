@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "random-name-type"
-version = "2.0.0"
-description = "支持多语言昵称、中文姓名和固定姓氏家族姓名的随机生成器"
+version = "2.1.0"
+description = "支持中文姓名、国外姓名中文译名、多语言昵称和固定姓氏家族姓名的随机生成器"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "ISC"
 authors = [{ name = "jun662" }]
-keywords = ["random", "name", "nickname", "chinese", "family"]
+keywords = ["random", "name", "nickname", "chinese", "translated-name", "family"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
