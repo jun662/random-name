@@ -20,8 +20,6 @@
 
 ## 安装
 
-发布到 PyPI 后：
-
 ```bash
 pip install random-name-type
 ```
